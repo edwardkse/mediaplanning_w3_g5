@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hilton's "Stay More, Experience More!" Campaign</title>
+<style>
+  :root {
+    --hilton-navy: #102542;
+    --hilton-deep: #0b192e;
+    --hilton-blue: #1d4e89;
+    --hilton-gold: #c59b27;
+    --hilton-gold-light: #f3e8c8;
+    --bg-cream: #f8f7f4;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --border-subtle: #e5e7eb;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --error: #b91c1c;
+    --error-bg: #fee2e2;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--text-main);
+    line-height: 1.6;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, var(--hilton-deep) 0%, var(--hilton-navy) 60%, var(--hilton-blue) 100%);
+    color: #ffffff;
+    padding: 2rem 1.5rem 1.5rem;
+    border-bottom: 4px solid var(--hilton-gold);
+  }
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .brand-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--hilton-gold);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  header h1 {
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.35rem;
+  }
+  .meta-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    align-items: center;
+    justify-content: space-between;
+  }
+  .group-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
+    flex: 1;
+    min-width: 280px;
+  }
+  .group-inputs input {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.35);
+    color: #fff;
+    padding: 0.5rem 0.85rem;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    width: 300px;
+    max-width: 100%;
+  }
+  .group-inputs input::placeholder { color: #cbd5e1; }
+  .group-inputs input:focus {
+    outline: none;
+    border-color: var(--hilton-gold);
+    background: rgba(255,255,255,0.2);
+  }
+  .saved-badge {
+    font-size: 0.78rem;
+    color: #fde68a;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .saved-badge.show { opacity: 1; }
+  .progress-pill {
+    background: rgba(197, 155, 39, 0.2);
+    border: 1px solid var(--hilton-gold);
+    color: #fef3c7;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  /* Hero Image Banner on Page 1 */
+  .hero-hotel-card {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 14px rgba(11, 25, 46, 0.14);
+    border: 1px solid var(--border-subtle);
+    background: var(--hilton-deep);
+    height: 280px;
+  }
+  .hero-hotel-card img, .hero-hotel-card svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(11, 25, 46, 0.86) 0%, rgba(11, 25, 46, 0.25) 55%, rgba(11, 25, 46, 0.05) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem;
+    color: #ffffff;
+  }
+  .hero-overlay .hero-kicker {
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--hilton-gold);
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .hero-overlay h2 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+  }
+  .hero-overlay p {
+    font-size: 0.9rem;
+    color: #e2e8f0;
+    margin-top: 0.2rem;
+  }
+
+  /* Navigation Tabs */
+  nav.tabs {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border-subtle);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .tabs-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    overflow-x: auto;
+    gap: 0.25rem;
+    padding: 0 1rem;
+  }
+  .tab-btn {
+    background: none;
+    border: none;
+    padding: 1rem 1.1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .tab-btn:hover { color: var(--hilton-navy); }
+  .tab-btn.active {
+    color: var(--hilton-navy);
+    border-bottom-color: var(--hilton-gold);
+  }
+  .tab-num {
+    background: #e5e7eb;
+    color: #374151;
+    font-size: 0.72rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+  }
+  .tab-btn.active .tab-num {
+    background: var(--hilton-navy);
+    color: #fff;
+  }
+
+  /* Main Container */
+  main {
+    max-width: 1120px;
+    margin: 1.75rem auto 3rem;
+    padding: 0 1.25rem;
+  }
+  .section-panel { display: none; animation: fadeIn 0.25s ease; }
+  .section-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards & Typography */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .card h2 {
+    font-size: 1.25rem;
+    color: var(--hilton-navy);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .card h3 {
+    font-size: 1.05rem;
+    color: var(--hilton-navy);
+    margin-bottom: 0.4rem;
+  }
+  .section-intro {
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    margin-bottom: 1.25rem;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .kpi-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid var(--hilton-gold);
+    border-radius: 8px;
+    padding: 1rem;
+  }
+  .kpi-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+  .kpi-val {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--hilton-navy);
+    margin-top: 0.2rem;
+  }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  th, td {
+    padding: 0.75rem 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  th {
+    background: #f1f5f9;
+    color: var(--hilton-navy);
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+  }
+  th:hover { background: #e2e8f0; }
+  tr:hover td { background: #fafafa; }
+
+  /* Bar Chart Explorer */
+  .chart-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .chip-btn {
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-main);
+  }
+  .chip-btn.active {
+    background: var(--hilton-navy);
+    color: #fff;
+    border-color: var(--hilton-navy);
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 165px 1fr 110px;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.65rem;
+  }
+  .bar-track {
+    background: #e5e7eb;
+    height: 22px;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--hilton-blue), var(--hilton-gold));
+    border-radius: 6px;
+    transition: width 0.4s ease;
+  }
+
+  /* Task 1 Terms Grid */
+  .terms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 1.15rem;
+  }
+  .term-card {
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    padding: 1.15rem;
+    background: #fcfcfd;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .term-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .term-badge {
+    font-size: 0.75rem;
+    background: var(--hilton-gold-light);
+    color: #78350f;
+    padding: 0.15rem 0.55rem;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+  textarea, input[type="text"], input[type="number"], select {
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text-main);
+  }
+  textarea:focus, input:focus, select:focus {
+    outline: none;
+    border-color: var(--hilton-blue);
+    box-shadow: 0 0 0 3px rgba(29, 78, 137, 0.12);
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.05rem;
+    border-radius: 7px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+  }
+  .btn-primary { background: var(--hilton-navy); color: #fff; }
+  .btn-primary:hover { background: var(--hilton-blue); }
+  .btn-gold { background: var(--hilton-gold); color: #111827; }
+  .btn-gold:hover { background: #b3891e; color: #fff; }
+  .btn-outline { background: #fff; border-color: #cbd5e1; color: var(--text-main); }
+  .btn-outline:hover { background: #f1f5f9; }
+  .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.8rem; }
+
+  /* Task 2 Math Worksheet */
+  .formula-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.85rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.25rem;
+    font-size: 0.86rem;
+  }
+  .calc-input { width: 115px !important; text-align: right; }
+  .status-pill {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+  }
+  .status-ok { background: var(--success-bg); color: var(--success); }
+  .status-err { background: var(--error-bg); color: var(--error); }
+
+  /* Task 3 Planner */
+  .platform-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.85rem;
+    margin: 0.75rem 0 1.25rem;
+  }
+  .plat-choice {
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0.9rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #fff;
+  }
+  .plat-choice.selected {
+    border-color: var(--hilton-gold);
+    background: #fffbeb;
+  }
+  .budget-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0.75rem 0;
+  }
+  input[type="range"] { flex: 1; accent-color: var(--hilton-navy); }
+
+  /* Quiz */
+  .quiz-q {
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+  }
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-top: 0.5rem;
+  }
+  .quiz-opt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .quiz-opt:hover { background: #f8fafc; }
+
+  /* Presentation Deck (Task 4) */
+  .pitch-deck {
+    background: #ffffff;
+    border: 2px solid var(--hilton-navy);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .pitch-banner {
+    background: var(--hilton-navy);
+    color: #fff;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .pitch-body { padding: 1.5rem; }
+  .pitch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .pitch-section {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    padding: 1rem;
+  }
+  .pitch-section h4 {
+    color: var(--hilton-navy);
+    font-size: 0.95rem;
+    border-bottom: 2px solid var(--hilton-gold);
+    padding-bottom: 0.35rem;
+    margin-bottom: 0.65rem;
+  }
+
+  /* Nav Footer */
+  .step-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+  }
+
+  /* Print Styles */
+  @media print {
+    nav.tabs, .step-footer, .no-print { display: none !important; }
+    body { background: #fff; }
+    .section-panel { display: none !important; }
+    #panel-4 { display: block !important; }
+    .pitch-deck { border: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand-tag">ACTIVITY</div>
+    <h1>Hilton's "Stay More, Experience More!" Campaign</h1>
+    <div class="meta-bar">
+      <div class="group-inputs">
+        <label for="groupMembers" style="font-size:0.85rem; font-weight:600; color:#e2e8f0;">Team Members:</label>
+        <input type="text" id="groupMembers" placeholder="Enter student names (e.g., Ali, Mei Ling, Priya)" autocomplete="off">
+        <span class="saved-badge" id="memberSavedBadge">&#10003; Saved</span>
+      </div>
+      <div class="progress-pill" id="progressPill">Progress: 0% Completed</div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" onclick="switchTab(0)">Briefing &amp; Rate Card</button>
+    <button class="tab-btn" onclick="switchTab(1)"><span class="tab-num">1</span> Media Measurements</button>
+    <button class="tab-btn" onclick="switchTab(2)"><span class="tab-num">2</span> Calculations</button>
+    <button class="tab-btn" onclick="switchTab(3)"><span class="tab-num">3</span> Media Plan &amp; Budget</button>
+    <button class="tab-btn" onclick="switchTab(4)"><span class="tab-num">4</span> Presentation</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- SECTION 0: BRIEFING & RATE CARD -->
+  <section class="section-panel active" id="panel-0">
+    <!-- Hilton Resort Banner Image -->
+    <div class="hero-hotel-card">
+      <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=80"
+           alt="Hilton Luxury Resort & Pool"
+           onerror="this.style.display='none'; document.getElementById('hiltonSvgFallback').style.display='block';">
+      <!-- Offline-safe architectural Hilton resort illustration fallback -->
+      <svg id="hiltonSvgFallback" style="display:none;" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0b192e"/>
+            <stop offset="55%" stop-color="#1d4e89"/>
+            <stop offset="100%" stop-color="#3b82f6"/>
+          </linearGradient>
+          <linearGradient id="poolGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0ea5e9"/>
+            <stop offset="100%" stop-color="#0369a1"/>
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="340" fill="url(#skyGrad)"/>
+        <!-- Resort Wings -->
+        <rect x="130" y="95" width="250" height="155" rx="4" fill="#f8fafc" opacity="0.92"/>
+        <rect x="820" y="95" width="250" height="155" rx="4" fill="#f8fafc" opacity="0.92"/>
+        <!-- Main Hilton Tower -->
+        <rect x="370" y="55" width="460" height="195" rx="6" fill="#ffffff"/>
+        <rect x="370" y="55" width="460" height="14" fill="#c59b27"/>
+        <!-- Hilton Sign -->
+        <rect x="525" y="75" width="150" height="28" rx="4" fill="#102542"/>
+        <text x="600" y="94" font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#c59b27" text-anchor="middle" letter-spacing="3">HILTON</text>
+        <!-- Lit Windows Grid -->
+        <g fill="#fde68a">
+          <rect x="400" y="115" width="42" height="22" rx="2"/><rect x="460" y="115" width="42" height="22" rx="2"/>
+          <rect x="520" y="115" width="42" height="22" rx="2"/><rect x="638" y="115" width="42" height="22" rx="2"/>
+          <rect x="698" y="115" width="42" height="22" rx="2"/><rect x="758" y="115" width="42" height="22" rx="2"/>
+          <rect x="400" y="150" width="42" height="22" rx="2"/><rect x="460" y="150" width="42" height="22" rx="2"/>
+          <rect x="520" y="150" width="42" height="22" rx="2"/><rect x="638" y="150" width="42" height="22" rx="2"/>
+          <rect x="698" y="150" width="42" height="22" rx="2"/><rect x="758" y="150" width="42" height="22" rx="2"/>
+        </g>
+        <!-- Grand Entrance -->
+        <rect x="545" y="190" width="110" height="60" fill="#102542"/>
+        <rect x="560" y="202" width="80" height="48" fill="#fef3c7"/>
+        <!-- Courtyard & Infinity Pool -->
+        <rect x="0" y="250" width="1200" height="90" fill="#1e293b"/>
+        <polygon points="440,250 760,250 830,340 370,340" fill="url(#poolGrad)"/>
+        <!-- Palm Silhouettes -->
+        <g fill="#064e3b">
+          <rect x="295" y="185" width="8" height="65"/><circle cx="299" cy="182" r="22"/>
+          <rect x="895" y="185" width="8" height="65"/><circle cx="899" cy="182" r="22"/>
+        </g>
+      </svg>
+      <div class="hero-overlay">
+        <div class="hero-kicker">Hilton Hotels &amp; Resorts &bull; Malaysia Campaign</div>
+        <h2>"Stay More, Experience More!"</h2>
+        <p>Inspiring Malaysians across holidays, weekend getaways, and business stays.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Campaign Scenario &amp; Objectives</h2>
+      <p class="section-intro">Review Hilton Hotels' campaign brief before analysing the media rate card.</p>
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">Campaign Title</div>
+          <div class="kpi-val" style="font-size:1.1rem;">"Stay More, Experience More!"</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Target Audience</div>
+          <div class="kpi-val" style="font-size:1.05rem;">Malaysian Travellers (Holidays, Weekend Getaways &amp; Business)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Total Budget</div>
+          <div class="kpi-val">RM 60,000</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Campaign Duration</div>
+          <div class="kpi-val">1 Month</div>
+        </div>
+      </div>
+      <p style="font-size:0.94rem; color:#374151;">
+        <strong>Your Role:</strong> As Hilton's appointed media planning team, you must evaluate four digital advertising platforms—<strong>Instagram, TikTok, YouTube, and Google Display Ads</strong>—compare their rates and performance data, and recommend the most effective two-platform media plan to the Marketing Director.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Media Rate Card &amp; Campaign Data</h2>
+      <p class="section-intro">Click any column header to sort the dataset and spot trends across platforms.</p>
+      <div class="table-wrap">
+        <table id="rateCardTable">
+          <thead>
+            <tr>
+              <th onclick="sortRateTable('name')">Media Platform &#8597;</th>
+              <th onclick="sortRateTable('cpm')">CPM Rate (RM) &#8597;</th>
+              <th onclick="sortRateTable('impressions')">Impressions &#8597;</th>
+              <th onclick="sortRateTable('clicks')">Clicks &#8597;</th>
+              <th onclick="sortRateTable('engagements')">Engagements &#8597;</th>
+            </tr>
+          </thead>
+          <tbody id="rateCardBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Visual Metric Explorer</h2>
+      <p class="section-intro">Switch metrics below to visually compare platform scale and cost efficiency.</p>
+      <div class="chart-controls">
+        <button class="chip-btn active" onclick="renderChart('impressions', this)">Impressions</button>
+        <button class="chip-btn" onclick="renderChart('clicks', this)">Clicks</button>
+        <button class="chip-btn" onclick="renderChart('engagements', this)">Engagements</button>
+        <button class="chip-btn" onclick="renderChart('cpm', this)">CPM Rate (RM)</button>
+      </div>
+      <div id="barChartContainer"></div>
+    </div>
+
+    <div class="step-footer">
+      <span></span>
+      <button class="btn btn-primary" onclick="switchTab(1)">Next: Task 1 — Media Measurements &rarr;</button>
+    </div>
+  </section>
+
+  <!-- SECTION 1: TASK 1 UNDERSTAND MEDIA MEASUREMENTS -->
+  <section class="section-panel" id="panel-1">
+    <div class="card">
+      <h2>Task 1: Understand Media Measurements</h2>
+      <p class="section-intro">Discuss each term with your group and explain it in your own words.</p>
+      <div class="terms-grid" id="termsContainer"></div>
+    </div>
+
+    <div class="card">
+      <h2>Quick Concept Check (Self-Quiz)</h2>
+      <p class="section-intro">Test your group's understanding before moving on to the math calculations.</p>
+      <div id="quizContainer"></div>
+      <button class="btn btn-primary" onclick="gradeQuiz()">Check Quiz Answers</button>
+      <span id="quizFeedback" style="margin-left:0.75rem; font-weight:600; font-size:0.92rem;"></span>
+    </div>
+
+    <div class="step-footer">
+      <button class="btn btn-outline" onclick="switchTab(0)">&larr; Back to Briefing</button>
+      <button class="btn btn-primary" onclick="switchTab(2)">Next: Task 2 — Calculations &rarr;</button>
+    </div>
+  </section>
+
+  <!-- SECTION 2: TASK 2 CALCULATE MEDIA PERFORMANCE -->
+  <section class="section-panel" id="panel-2">
+    <div class="card">
+      <h2>Task 2: Calculate Media Performance</h2>
+      <p class="section-intro">Use the rate card figures to compute <strong>Total Advertising Cost</strong>, <strong>CPM</strong>, <strong>CPC</strong>, and <strong>Engagement Rate</strong> for each platform, then click <em>Verify Calculations</em>.</p>
+
+      <div class="formula-strip">
+        <div><strong>1. Total Ad Cost (RM)</strong><br><span style="color:var(--text-muted);">(Impressions &divide; 1,000) &times; CPM Rate</span></div>
+        <div><strong>2. CPM (RM)</strong><br><span style="color:var(--text-muted);">(Total Ad Cost &divide; Impressions) &times; 1,000</span></div>
+        <div><strong>3. CPC (RM)</strong><br><span style="color:var(--text-muted);">Total Ad Cost &divide; Clicks</span></div>
+        <div><strong>4. Engagement Rate (%)</strong><br><span style="color:var(--text-muted);">(Engagements &divide; Impressions) &times; 100</span></div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Given Impressions</th>
+              <th>Total Ad Cost (RM)</th>
+              <th>CPM (RM)</th>
+              <th>CPC (RM)</th>
+              <th>Engagement Rate (%)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="calcTableBody"></tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:1rem; display:flex; flex-wrap:wrap; gap:0.65rem;">
+        <button class="btn btn-primary" onclick="verifyCalculations()">Verify Calculations</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Post-Calculation Discussion Questions</h2>
+      <p class="section-intro">Based on your verified numbers above, select the winning platform for each diagnostic question.</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem;" id="diagQuestions"></div>
+      <div style="margin-top:1rem;">
+        <button class="btn btn-primary" onclick="checkDiagnostics()">Check Discussion Answers</button>
+        <span id="diagFeedback" style="margin-left:0.75rem; font-weight:600; font-size:0.9rem;"></span>
+      </div>
+    </div>
+
+    <div class="step-footer">
+      <button class="btn btn-outline" onclick="switchTab(1)">&larr; Back to Task 1</button>
+      <button class="btn btn-primary" onclick="switchTab(3)">Next: Task 3 — Develop Media Plan &rarr;</button>
+    </div>
+  </section>
+
+  <!-- SECTION 3: TASK 3 DEVELOP YOUR MEDIA PLAN -->
+  <section class="section-panel" id="panel-3">
+    <div class="card">
+      <h2>Task 3: Develop Your Media Plan (RM 60,000 Budget)</h2>
+      <p class="section-intro">Select <strong>exactly TWO (2)</strong> media platforms to recommend for Hilton Hotels, then adjust the budget split slider below to forecast campaign outcomes.</p>
+
+      <h3>1. Select Your Two Recommended Platforms</h3>
+      <div class="platform-selector" id="platformSelector"></div>
+
+      <div class="budget-box" id="budgetSimulator">
+        <h3>2. Allocate the RM 60,000 Advertising Budget</h3>
+        <div id="budgetSimContent">
+          <p style="color:var(--text-muted); font-size:0.9rem;">Select two platforms above to unlock the live RM 60,000 budget allocation simulator.</p>
+        </div>
+      </div>
+
+      <div style="display:grid; gap:1rem;">
+        <div>
+          <label style="font-weight:700; font-size:0.92rem; display:block; margin-bottom:0.35rem;">3. Campaign Objective Priority: Would you prioritise Reach, Engagement, or Clicks for Hilton? Why?</label>
+          <select id="priorityChoice" onchange="saveState()" style="margin-bottom:0.5rem; max-width:360px;">
+            <option value="">-- Select Primary Priority --</option>
+            <option value="Clicks & Conversions (Direct Room Bookings)">Clicks &amp; Conversions (Direct Room Bookings)</option>
+            <option value="Balanced Funnel (Reach + Clicks)">Balanced Funnel (Awareness Reach + Booking Clicks)</option>
+            <option value="High Engagement (Social Inspiration & Travel Discovery)">High Engagement (Social Inspiration &amp; Travel Discovery)</option>
+            <option value="Maximum Reach (Broad Brand Awareness)">Maximum Reach (Broad Brand Awareness)</option>
+          </select>
+          <textarea id="priorityReason" rows="2" placeholder="Explain why this priority aligns with encouraging Malaysians to book holidays, weekend getaways, and business trips..." oninput="saveState()"></textarea>
+        </div>
+
+        <div>
+          <label style="font-weight:700; font-size:0.92rem; display:block; margin-bottom:0.35rem;">4. Best Value for Money: Which platform offers the best overall value for money and why?</label>
+          <textarea id="valueReason" rows="2" placeholder="Compare CPM, CPC, Engagement Rate, and audience fit for Hilton..." oninput="saveState()"></textarea>
+        </div>
+
+        <div>
+          <label style="font-weight:700; font-size:0.92rem; display:block; margin-bottom:0.35rem;">5. Measuring Campaign Success: How will you measure whether the campaign successfully encourages hotel room bookings?</label>
+          <textarea id="measureBookings" rows="3" placeholder="List concrete tracking methods (e.g., UTM parameters, Hilton booking engine conversion tracking, promo codes like STAYMORE, Cost Per Acquisition / ROAS)..." oninput="saveState()"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-footer">
+      <button class="btn btn-outline" onclick="switchTab(2)">&larr; Back to Task 2</button>
+      <button class="btn btn-gold" onclick="switchTab(4)">Generate Presentation (Task 4) &rarr;</button>
+    </div>
+  </section>
+
+  <!-- SECTION 4: TASK 4 PRESENT YOUR RECOMMENDATION -->
+  <section class="section-panel" id="panel-4">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1rem;" class="no-print">
+      <div>
+        <h2 style="color:var(--hilton-navy);">Task 4: Media Plan Presentation</h2>
+        <p style="color:var(--text-muted); font-size:0.9rem;">Auto-compiled from your group's work across Tasks 1–3. Ready to present in class or export to PDF.</p>
+      </div>
+      <div style="display:flex; gap:0.6rem;">
+        <button class="btn btn-outline" onclick="window.print()">Print / Save as PDF</button>
+        <button class="btn btn-outline" onclick="resetAllData()" style="color:var(--error);">Reset Workspace</button>
+      </div>
+    </div>
+
+    <div class="pitch-deck" id="pitchDeckContainer"></div>
+
+    <div class="step-footer">
+      <button class="btn btn-outline" onclick="switchTab(3)">&larr; Edit Media Plan</button>
+      <span></span>
+    </div>
+  </section>
+
+</main>
+
+<script>
+const PLATFORMS = [
+  { id: 'instagram', name: 'Instagram', cpm: 22, impressions: 900000, clicks: 27000, engagements: 90000, strength: 'Visual storytelling, lifestyle travel inspiration & strong 10% engagement' },
+  { id: 'tiktok', name: 'TikTok', cpm: 16, impressions: 1200000, clicks: 36000, engagements: 144000, strength: 'Lowest CPM (RM16), lowest CPC (RM0.53), highest reach & 12% engagement' },
+  { id: 'youtube', name: 'YouTube', cpm: 32, impressions: 700000, clicks: 14000, engagements: 42000, strength: 'High-impact video storytelling for resort experiences, highest cost per click (RM1.60)' },
+  { id: 'google', name: 'Google Display Ads', cpm: 25, impressions: 800000, clicks: 24000, engagements: 40000, strength: 'High-intent travel retargeting & business traveller reach across web sites' }
+];
+
+const TERMS = [
+  { id: 'reach', title: '1. Reach', tag: 'Audience Size' },
+  { id: 'impressions', title: '2. Impressions', tag: 'Total Views' },
+  { id: 'frequency', title: '3. Frequency', tag: 'Formula: Impressions ÷ Reach' },
+  { id: 'cpm', title: '4. CPM (Cost Per Mille)', tag: 'Formula: (Cost ÷ Impressions) × 1,000' },
+  { id: 'cpc', title: '5. CPC (Cost Per Click)', tag: 'Formula: Total Cost ÷ Total Clicks' },
+  { id: 'eng_rate', title: '6. Engagement Rate', tag: 'Formula: (Engagements ÷ Impressions) × 100' }
+];
+
+const QUIZ = [
+  {
+    q: 'If a Hilton ad generates 1,200,000 impressions across 400,000 unique Malaysians, what is the Frequency?',
+    opts: ['0.33', '3.0', '4.0', '12.0'],
+    ans: 1
+  },
+  {
+    q: 'Which metric directly measures the cost of driving a user to click through to Hilton’s website?',
+    opts: ['CPM', 'Reach', 'CPC', 'Frequency'],
+    ans: 2
+  },
+  {
+    q: 'A platform has 800,000 impressions and 40,000 engagements. What is its Engagement Rate?',
+    opts: ['2.0%', '5.0%', '8.0%', '20.0%'],
+    ans: 1
+  }
+];
+
+const DIAGNOSTICS = [
+  { id: 'd_cost', q: 'Which platform has the lowest total advertising cost?', ans: 'tiktok' },
+  { id: 'd_cpc', q: 'Which platform has the lowest Cost Per Click (CPC)?', ans: 'tiktok' },
+  { id: 'd_eng', q: 'Which platform has the highest Engagement Rate?', ans: 'tiktok' },
+  { id: 'd_imp', q: 'Which platform generates the highest number of impressions?', ans: 'tiktok' }
+];
+
+let state = {
+  groupMembers: '',
+  terms: {},
+  quizAnswers: {},
+  quizGraded: false,
+  calcs: {},
+  calcVerified: false,
+  diagAnswers: {},
+  selectedPlatforms: ['tiktok', 'instagram'],
+  splitPct: 55,
+  priorityChoice: '',
+  priorityReason: '',
+  valueReason: '',
+  measureBookings: ''
+};
+
+let sortDir = 1;
+let savedToastTimer = null;
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem('hilton_media_plan_v2');
+    if (saved) state = { ...state, ...JSON.parse(saved) };
+  } catch (e) {}
+  document.getElementById('groupMembers').value = state.groupMembers || '';
+  document.getElementById('priorityChoice').value = state.priorityChoice || '';
+  document.getElementById('priorityReason').value = state.priorityReason || '';
+  document.getElementById('valueReason').value = state.valueReason || '';
+  document.getElementById('measureBookings').value = state.measureBookings || '';
+}
+
+function saveState(showMemberToast = false) {
+  state.groupMembers = document.getElementById('groupMembers').value;
+  state.priorityChoice = document.getElementById('priorityChoice').value;
+  state.priorityReason = document.getElementById('priorityReason').value;
+  state.valueReason = document.getElementById('valueReason').value;
+  state.measureBookings = document.getElementById('measureBookings').value;
+  try {
+    localStorage.setItem('hilton_media_plan_v2', JSON.stringify(state));
+  } catch (e) {}
+
+  if (showMemberToast) {
+    const badge = document.getElementById('memberSavedBadge');
+    if (badge) {
+      badge.classList.add('show');
+      clearTimeout(savedToastTimer);
+      savedToastTimer = setTimeout(() => badge.classList.remove('show'), 1800);
+    }
+  }
+
+  // Keep Presentation view synced live if currently visible
+  if (document.getElementById('panel-4').classList.contains('active')) {
+    renderPitchDeck();
+  }
+  updateProgress();
+}
+
+function updateProgress() {
+  let score = 0;
+  const total = 11;
+  if ((state.groupMembers || '').trim().length > 1) score += 1;
+  const filledTerms = TERMS.filter(t => (state.terms[t.id] || '').trim().length > 5).length;
+  if (filledTerms >= 4) score += 2;
+  else if (filledTerms > 0) score += 1;
+  if (state.calcVerified) score += 3;
+  if (state.selectedPlatforms.length === 2) score += 2;
+  if ((state.priorityReason || '').trim().length > 5) score += 1;
+  if ((state.valueReason || '').trim().length > 5) score += 1;
+  if ((state.measureBookings || '').trim().length > 5) score += 1;
+  const pct = Math.round((score / total) * 100);
+  document.getElementById('progressPill').textContent = `Progress: ${pct}% Completed`;
+}
+
+function switchTab(idx) {
+  document.querySelectorAll('.tab-btn').forEach((btn, i) => btn.classList.toggle('active', i === idx));
+  document.querySelectorAll('.section-panel').forEach((sec, i) => sec.classList.toggle('active', i === idx));
+  if (idx === 4) renderPitchDeck();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* SECTION 0 RENDERERS */
+function renderRateTable(list) {
+  const tbody = document.getElementById('rateCardBody');
+  tbody.innerHTML = list.map(p => `
+    <tr>
+      <td><strong>${p.name}</strong></td>
+      <td>RM ${p.cpm.toFixed(2)}</td>
+      <td>${p.impressions.toLocaleString()}</td>
+      <td>${p.clicks.toLocaleString()}</td>
+      <td>${p.engagements.toLocaleString()}</td>
+    </tr>
+  `).join('');
+}
+
+function sortRateTable(key) {
+  sortDir *= -1;
+  const sorted = [...PLATFORMS].sort((a, b) => {
+    if (typeof a[key] === 'string') return a[key].localeCompare(b[key]) * sortDir;
+    return (a[key] - b[key]) * sortDir;
+  });
+  renderRateTable(sorted);
+}
+
+function renderChart(metric, btn) {
+  if (btn) {
+    document.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const maxVal = Math.max(...PLATFORMS.map(p => p[metric]));
+  const container = document.getElementById('barChartContainer');
+  container.innerHTML = PLATFORMS.map(p => {
+    const val = p[metric];
+    const pct = Math.round((val / maxVal) * 100);
+    const label = metric === 'cpm' ? `RM ${val}` : val.toLocaleString();
+    return `
+      <div class="bar-row">
+        <div style="font-weight:600; font-size:0.9rem;">${p.name}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <div style="font-weight:700; font-size:0.88rem; text-align:right; color:var(--hilton-navy);">${label}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* SECTION 1 RENDERERS */
+function renderTerms() {
+  const container = document.getElementById('termsContainer');
+  container.innerHTML = TERMS.map(t => `
+    <div class="term-card">
+      <div class="term-header">
+        <strong>${t.title}</strong>
+        <span class="term-badge">${t.tag}</span>
+      </div>
+      <textarea rows="3" placeholder="Explain ${t.title.replace(/^\d+\.\s*/, '')} in your own words..." oninput="state.terms['${t.id}']=this.value; saveState();">${state.terms[t.id] || ''}</textarea>
+    </div>
+  `).join('');
+}
+
+function renderQuiz() {
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = QUIZ.map((item, qIdx) => `
+    <div class="quiz-q">
+      <div style="font-weight:600; margin-bottom:0.4rem;">Q${qIdx + 1}. ${item.q}</div>
+      <div class="quiz-options">
+        ${item.opts.map((opt, oIdx) => `
+          <label class="quiz-opt">
+            <input type="radio" name="quiz_${qIdx}" value="${oIdx}" ${state.quizAnswers[qIdx] == oIdx ? 'checked' : ''} onchange="state.quizAnswers[${qIdx}]=${oIdx}; saveState();">
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function gradeQuiz() {
+  let correct = 0;
+  QUIZ.forEach((item, idx) => {
+    if (Number(state.quizAnswers[idx]) === item.ans) correct++;
+  });
+  state.quizGraded = true;
+  saveState();
+  const fb = document.getElementById('quizFeedback');
+  fb.textContent = `Score: ${correct} / ${QUIZ.length} ${correct === QUIZ.length ? '— Excellent!' : '— Review the formulas and try again.'}`;
+  fb.style.color = correct === QUIZ.length ? 'var(--success)' : 'var(--error)';
+}
+
+/* SECTION 2 RENDERERS */
+function getExpectedMath(p) {
+  const totalCost = (p.impressions / 1000) * p.cpm;
+  const cpm = p.cpm;
+  const cpc = totalCost / p.clicks;
+  const engRate = (p.engagements / p.impressions) * 100;
+  return { totalCost, cpm, cpc, engRate };
+}
+
+function renderCalcTable() {
+  const tbody = document.getElementById('calcTableBody');
+  tbody.innerHTML = PLATFORMS.map(p => {
+    const c = state.calcs[p.id] || {};
+    return `
+      <tr>
+        <td><strong>${p.name}</strong><br><span style="font-size:0.78rem; color:var(--text-muted);">Rate: RM ${p.cpm}/CPM</span></td>
+        <td>${p.impressions.toLocaleString()}</td>
+        <td><input type="number" step="1" class="calc-input" placeholder="e.g. 19800" value="${c.cost || ''}" oninput="updateCalc('${p.id}','cost',this.value)"></td>
+        <td><input type="number" step="0.01" class="calc-input" placeholder="e.g. 22.00" value="${c.cpm || ''}" oninput="updateCalc('${p.id}','cpm',this.value)"></td>
+        <td><input type="number" step="0.01" class="calc-input" placeholder="e.g. 0.73" value="${c.cpc || ''}" oninput="updateCalc('${p.id}','cpc',this.value)"></td>
+        <td><input type="number" step="0.01" class="calc-input" placeholder="e.g. 10.00" value="${c.eng || ''}" oninput="updateCalc('${p.id}','eng',this.value)"></td>
+        <td id="status-${p.id}"><span style="color:var(--text-muted); font-size:0.82rem;">Pending</span></td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function updateCalc(pid, field, val) {
+  if (!state.calcs[pid]) state.calcs[pid] = {};
+  state.calcs[pid][field] = val;
+  saveState();
+}
+
+function verifyCalculations() {
+  let allCorrect = true;
+  PLATFORMS.forEach(p => {
+    const exp = getExpectedMath(p);
+    const c = state.calcs[p.id] || {};
+    const okCost = Math.abs(parseFloat(c.cost) - exp.totalCost) <= 1;
+    const okCpm = Math.abs(parseFloat(c.cpm) - exp.cpm) <= 0.05;
+    const okCpc = Math.abs(parseFloat(c.cpc) - exp.cpc) <= 0.02;
+    const okEng = Math.abs(parseFloat(c.eng) - exp.engRate) <= 0.05;
+    const cell = document.getElementById(`status-${p.id}`);
+    if (okCost && okCpm && okCpc && okEng) {
+      cell.innerHTML = `<span class="status-pill status-ok">&#10003; Verified</span>`;
+    } else {
+      allCorrect = false;
+      const issues = [];
+      if (!okCost) issues.push('Cost');
+      if (!okCpm) issues.push('CPM');
+      if (!okCpc) issues.push('CPC');
+      if (!okEng) issues.push('Eng%');
+      cell.innerHTML = `<span class="status-pill status-err">Check: ${issues.join(', ')}</span>`;
+    }
+  });
+  state.calcVerified = allCorrect;
+  saveState();
+}
+
+function renderDiagnostics() {
+  const container = document.getElementById('diagQuestions');
+  container.innerHTML = DIAGNOSTICS.map(d => `
+    <div style="background:#f8fafc; padding:0.85rem; border-radius:8px; border:1px solid #e2e8f0;">
+      <label style="font-weight:600; font-size:0.88rem; display:block; margin-bottom:0.4rem;">${d.q}</label>
+      <select onchange="state.diagAnswers['${d.id}']=this.value; saveState();">
+        <option value="">-- Choose Platform --</option>
+        ${PLATFORMS.map(p => `<option value="${p.id}" ${state.diagAnswers[d.id] === p.id ? 'selected' : ''}>${p.name}</option>`).join('')}
+      </select>
+    </div>
+  `).join('');
+}
+
+function checkDiagnostics() {
+  let ok = 0;
+  DIAGNOSTICS.forEach(d => {
+    if (state.diagAnswers[d.id] === d.ans) ok++;
+  });
+  const fb = document.getElementById('diagFeedback');
+  fb.textContent = `${ok} / ${DIAGNOSTICS.length} correct! ${ok === 4 ? '(TikTok leads across all four efficiency & volume metrics.)' : ''}`;
+  fb.style.color = ok === 4 ? 'var(--success)' : 'var(--error)';
+}
+
+/* SECTION 3 RENDERERS */
+function renderPlatformSelector() {
+  const container = document.getElementById('platformSelector');
+  container.innerHTML = PLATFORMS.map(p => {
+    const exp = getExpectedMath(p);
+    const isSel = state.selectedPlatforms.includes(p.id);
+    return `
+      <div class="plat-choice ${isSel ? 'selected' : ''}" onclick="togglePlatform('${p.id}')">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+          <strong>${p.name}</strong>
+          <span style="font-size:0.78rem; font-weight:700; color:${isSel ? 'var(--hilton-navy)' : 'var(--text-muted)'};">${isSel ? '&#10003; SELECTED' : 'Click to Select'}</span>
+        </div>
+        <div style="font-size:0.82rem; color:var(--text-muted);">
+          CPM: RM ${p.cpm} &bull; CPC: RM ${exp.cpc.toFixed(2)} &bull; Eng: ${exp.engRate.toFixed(1)}%
+        </div>
+      </div>
+    `;
+  }).join('');
+  renderBudgetSimulator();
+}
+
+function togglePlatform(pid) {
+  const idx = state.selectedPlatforms.indexOf(pid);
+  if (idx >= 0) {
+    state.selectedPlatforms.splice(idx, 1);
+  } else {
+    if (state.selectedPlatforms.length >= 2) {
+      state.selectedPlatforms.shift();
+    }
+    state.selectedPlatforms.push(pid);
+  }
+  saveState();
+  renderPlatformSelector();
+}
+
+function renderBudgetSimulator() {
+  const box = document.getElementById('budgetSimContent');
+  if (state.selectedPlatforms.length !== 2) {
+    box.innerHTML = `<p style="color:var(--error); font-weight:600; font-size:0.9rem;">Please select exactly 2 platforms above (${state.selectedPlatforms.length}/2 selected).</p>`;
+    return;
+  }
+  const p1 = PLATFORMS.find(p => p.id === state.selectedPlatforms[0]);
+  const p2 = PLATFORMS.find(p => p.id === state.selectedPlatforms[1]);
+  const pct1 = Number(state.splitPct);
+  const pct2 = 100 - pct1;
+  const totalBudget = 60000;
+  const b1 = Math.round((pct1 / 100) * totalBudget);
+  const b2 = totalBudget - b1;
+
+  const estImp1 = Math.round((b1 / p1.cpm) * 1000);
+  const estImp2 = Math.round((b2 / p2.cpm) * 1000);
+  const exp1 = getExpectedMath(p1);
+  const exp2 = getExpectedMath(p2);
+  const estClicks1 = Math.round(b1 / exp1.cpc);
+  const estClicks2 = Math.round(b2 / exp2.cpc);
+  const estEng1 = Math.round(estImp1 * (exp1.engRate / 100));
+  const estEng2 = Math.round(estImp2 * (exp2.engRate / 100));
+
+  box.innerHTML = `
+    <div style="display:flex; justify-content:space-between; font-weight:700; font-size:0.95rem;">
+      <span>${p1.name}: ${pct1}% (RM ${b1.toLocaleString()})</span>
+      <span>${p2.name}: ${pct2}% (RM ${b2.toLocaleString()})</span>
+    </div>
+    <div class="slider-row">
+      <input type="range" min="10" max="90" step="5" value="${pct1}" oninput="state.splitPct=this.value; saveState(); renderBudgetSimulator();">
+    </div>
+    <div class="kpi-grid" style="margin-top:0.85rem; margin-bottom:0;">
+      <div class="kpi-box" style="background:#fff;">
+        <div class="kpi-label">Projected Total Impressions</div>
+        <div class="kpi-val">${(estImp1 + estImp2).toLocaleString()}</div>
+      </div>
+      <div class="kpi-box" style="background:#fff;">
+        <div class="kpi-label">Projected Website Clicks</div>
+        <div class="kpi-val">${(estClicks1 + estClicks2).toLocaleString()}</div>
+      </div>
+      <div class="kpi-box" style="background:#fff;">
+        <div class="kpi-label">Projected Engagements</div>
+        <div class="kpi-val">${(estEng1 + estEng2).toLocaleString()}</div>
+      </div>
+      <div class="kpi-box" style="background:#fff;">
+        <div class="kpi-label">Blended Avg. CPC</div>
+        <div class="kpi-val">RM ${(totalBudget / (estClicks1 + estClicks2)).toFixed(2)}</div>
+      </div>
+    </div>
+  `;
+}
+
+/* SECTION 4 PITCH DECK */
+function renderPitchDeck() {
+  const container = document.getElementById('pitchDeckContainer');
+  const sel = state.selectedPlatforms.map(id => PLATFORMS.find(p => p.id === id)).filter(Boolean);
+  const pct1 = Number(state.splitPct);
+  const pct2 = 100 - pct1;
+  const b1 = sel[0] ? Math.round((pct1 / 100) * 60000) : 0;
+  const b2 = sel[1] ? 60000 - b1 : 0;
+
+  let projHtml = '<p style="color:var(--error);">No two platforms selected yet in Task 3.</p>';
+  if (sel.length === 2) {
+    const exp1 = getExpectedMath(sel[0]);
+    const exp2 = getExpectedMath(sel[1]);
+    const imp1 = Math.round((b1 / sel[0].cpm) * 1000);
+    const imp2 = Math.round((b2 / sel[1].cpm) * 1000);
+    const clk1 = Math.round(b1 / exp1.cpc);
+    const clk2 = Math.round(b2 / exp2.cpc);
+    projHtml = `
+      <table>
+        <thead>
+          <tr><th>Selected Platform</th><th>Allocation</th><th>Budget (RM)</th><th>Est. Impressions</th><th>Est. Clicks</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>${sel[0].name}</strong></td><td>${pct1}%</td><td>RM ${b1.toLocaleString()}</td><td>${imp1.toLocaleString()}</td><td>${clk1.toLocaleString()}</td></tr>
+          <tr><td><strong>${sel[1].name}</strong></td><td>${pct2}%</td><td>RM ${b2.toLocaleString()}</td><td>${imp2.toLocaleString()}</td><td>${clk2.toLocaleString()}</td></tr>
+          <tr style="background:#f1f5f9; font-weight:700;"><td>Total Campaign</td><td>100%</td><td>RM 60,000</td><td>${(imp1 + imp2).toLocaleString()}</td><td>${(clk1 + clk2).toLocaleString()}</td></tr>
+        </tbody>
+      </table>
+    `;
+  }
+
+  const membersDisplay = (state.groupMembers || '').trim() || 'Enter team members in the top bar';
+
+  container.innerHTML = `
+    <div class="pitch-banner">
+      <div>
+        <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.12em; color:var(--hilton-gold); font-weight:700;">Media Plan Recommendation</div>
+        <h3 style="font-size:1.45rem; margin-top:0.2rem;">Hilton's "Stay More, Experience More!" Campaign</h3>
+      </div>
+      <div style="text-align:right; font-size:0.88rem;">
+        <div><strong>Prepared by:</strong></div>
+        <div style="color:#fde68a; font-weight:600;">${escapeHtml(membersDisplay)}</div>
+      </div>
+    </div>
+    <div class="pitch-body">
+      <div class="pitch-section" style="margin-bottom:1.25rem;">
+        <h4>1. Recommended Platforms &amp; RM 60,000 Budget Allocation</h4>
+        ${projHtml}
+      </div>
+
+      <div class="pitch-section" style="margin-bottom:1.25rem;">
+        <h4>2. Platform Rate &amp; Efficiency Comparison (Task 2 Summary)</h4>
+        <table>
+          <thead>
+            <tr><th>Platform</th><th>CPM</th><th>Total Rate Card Cost</th><th>CPC</th><th>Engagement Rate</th></tr>
+          </thead>
+          <tbody>
+            ${PLATFORMS.map(p => {
+              const e = getExpectedMath(p);
+              return `<tr>
+                <td><strong>${p.name}</strong></td>
+                <td>RM ${p.cpm.toFixed(2)}</td>
+                <td>RM ${e.totalCost.toLocaleString()}</td>
+                <td>RM ${e.cpc.toFixed(2)}</td>
+                <td>${e.engRate.toFixed(2)}%</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pitch-grid">
+        <div class="pitch-section">
+          <h4>3. Strategic Rationale &amp; Priority</h4>
+          <p style="font-size:0.88rem; margin-bottom:0.5rem;"><strong>Campaign Priority:</strong> ${escapeHtml(state.priorityChoice || 'Not specified yet')}</p>
+          <p style="font-size:0.88rem; color:#374151;">${escapeHtml(state.priorityReason || 'Add your strategic rationale in Task 3.')}</p>
+        </div>
+        <div class="pitch-section">
+          <h4>4. Best Value for Money &amp; Booking KPIs</h4>
+          <p style="font-size:0.88rem; margin-bottom:0.5rem;"><strong>Value Analysis:</strong> ${escapeHtml(state.valueReason || 'Add value-for-money rationale in Task 3.')}</p>
+          <p style="font-size:0.88rem; color:#374151;"><strong>Booking Measurement:</strong> ${escapeHtml(state.measureBookings || 'Add conversion tracking KPIs in Task 3.')}</p>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+}
+
+function resetAllData() {
+  if (confirm('Clear all saved group answers and reset the workspace?')) {
+    localStorage.removeItem('hilton_media_plan_v2');
+    location.reload();
+  }
+}
+
+/* INIT */
+loadState();
+const memberInput = document.getElementById('groupMembers');
+['input', 'change', 'keyup'].forEach(evt => {
+  memberInput.addEventListener(evt, () => saveState(true));
+});
+renderRateTable(PLATFORMS);
+renderChart('impressions');
+renderTerms();
+renderQuiz();
+renderCalcTable();
+renderDiagnostics();
+renderPlatformSelector();
+updateProgress();
+</script>
+</body>
+</html>
